@@ -20,9 +20,8 @@ skills_db = {}
 for skill_key in synonym_map.keys():
     skills_db[skill_key] = {
         "skill_len": len(skill_key.split()),
-        "high_surfce_forms": {
-            "full": skill_key.title()
-        }
+        "high_surfce_forms": {"full": skill_key.title()},
+        "low_surface_forms": [skill_key.lower()]
     }
 
 # phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
@@ -47,13 +46,13 @@ def parse_cv(text):
         for match in annotations.get("results", {}).get("full_matches", [])
     }
 
-    matches = phrase_matcher(doc)
-    keyword_skills = {
-        normalize_skill(doc[start:end].text)
-        for _, start, end in matches
-    }
+    # matches = phrase_matcher(doc)
+    # keyword_skills = {
+    #     normalize_skill(doc[start:end].text)
+    #     for _, start, end in matches
+    # }
 
-    all_skills = sorted(skillner_skills | keyword_skills)
+    all_skills = sorted(skillner_skills)
 
     experience_match = re.search(r'(\d+)\+?\s*(?:years|yrs)', text.lower())
     years_exp = int(experience_match.group(1)) if experience_match else None
