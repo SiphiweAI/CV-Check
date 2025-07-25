@@ -1,3 +1,14 @@
+---
+title: AI Resume Matcher
+emoji: 📄
+colorFrom: blue
+colorTo: green
+sdk: streamlit
+sdk_version: "1.24.0"
+app_file: app.py
+pinned: true
+---
+
 # 📄 AI Resume Matcher (Open-Source LLM Edition)
 
 A fully open-source app that matches resumes to job descriptions using semantic similarity and skill overlap — with recruiter-style feedback powered by TinyLlama.
