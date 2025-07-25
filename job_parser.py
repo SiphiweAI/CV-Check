@@ -17,11 +17,17 @@ except OSError:
 # Convert synonym_map keys into the richer skills_db format skillNer needs
 skills_db = {}
 for skill_key in synonym_map.keys():
+    cleaned_skill = skill_key.strip().lower()
+
+    # Make sure the skill name is not empty
+    if not cleaned_skill:
+        continue
+        
     skills_db[skill_key] = {
         "skill_len": len(skill_key.split()),
-        "high_surfce_forms": {"full": skill_key.strip().lower()},
-        "low_surface_forms": [skill_key.strip().lower()],
-        "match_on_tokens": True 
+        "high_surfce_forms": {"full": cleaned_skill},
+        "low_surface_forms": [cleaned_skill],
+        "match_on_tokens": True  
     }
 
 skill_extractor = SkillExtractor(nlp, skills_db=skills_db, phraseMatcher=PhraseMatcher)
