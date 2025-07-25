@@ -24,7 +24,7 @@ for skill_key in synonym_map.keys():
         "match_on_tokens": True 
     }
 
-skill_extractor = SkillExtractor(nlp, phrase_matcher_attr="LOWER")
+skill_extractor = SkillExtractor(nlp, skills_db=skills_db, phraseMatcher=PhraseMatcher)
 
 # phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
 # patterns = [nlp(skill) for skill in set(synonym_map.keys())]
@@ -41,12 +41,12 @@ def parse_job_description(text):
         normalize_skill(match["doc_node_value"])
         for match in annotations.get("results", {}).get("full_matches", [])}
 
-    matches = phrase_matcher(doc)
-    keyword_skills = {
-        normalize_skill(doc[start:end].text)
-        for _, start, end in matches}
+    # matches = phrase_matcher(doc)
+    # keyword_skills = {
+    #     normalize_skill(doc[start:end].text)
+    #     for _, start, end in matches}
 
-    all_skills = sorted(extracted_skills | keyword_skills)
+    all_skills = sorted(extracted_skills)
 
     experience_match = re.search(r'(\d+)\+?\s*(?:years|yrs)', text.lower())
     experience_required = int(experience_match.group(1)) if experience_match else None
