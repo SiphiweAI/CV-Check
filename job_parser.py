@@ -7,7 +7,12 @@ from skillNer.skill_extractor_class import SkillExtractor
 with open("synonyms.json", "r") as f:
     synonym_map = json.load(f)
 
-nlp = load("en_core_web_sm")
+try:
+    nlp = spacy.load("en_core_web_sm")
+except OSError:
+    spacy.cli.download("en_core_web_sm")
+    nlp = spacy.load("en_core_web_sm")
+
 skill_extractor = SkillExtractor(nlp, phrase_matcher_attr="LOWER")
 
 phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
