@@ -36,7 +36,7 @@ if uploaded_file and job_description_text.strip():
         temp_path = temp_file.name
 
     with st.spinner("🔍 Analyzing resume and matching to job description..."):
-        resume_data = parse_resume(temp_path)
+        resume_data = parse_cv(temp_path)
         job_data = parse_job_description(job_description_text)
         score_data = hybrid_match_score(resume_data, job_data)
         feedback = generate_feedback(resume_data["text"], job_data["text"], score_data["match_score"])
