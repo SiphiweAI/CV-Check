@@ -1,8 +1,8 @@
 import streamlit as st
-from src.cv_parser import parse_cv
-from src.job_parser import parse_job_description
-from src.match_engine import hybrid_match_score
-from src.feedback_generator import generate_feedback
+from cv_parser import parse_cv
+from job_parser import parse_job_description
+from match_engine import hybrid_match_score
+from feedback_generator import generate_feedback
 import tempfile
 import spacy
 import spacy.cli
