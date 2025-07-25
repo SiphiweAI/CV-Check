@@ -3,7 +3,7 @@ import re
 import spacy
 from spacy.matcher import PhraseMatcher
 from skillNer.skill_extractor_class import SkillExtractor
-import json  # Assuming you're loading synonyms from a config file
+import json
 
 nlp = spacy.load("en_core_web_sm")
 skill_extractor = SkillExtractor(nlp, phrase_matcher_attr="LOWER")
