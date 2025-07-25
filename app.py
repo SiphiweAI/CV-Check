@@ -4,13 +4,15 @@ from job_parser import parse_job_description
 from match_engine import hybrid_match_score
 from feedback_generator import generate_feedback
 import tempfile
+import spacy
 import spacy.cli
 
 # Ensure spaCy model is available
 try:
-    _ = spacy.load("en_core_web_sm")
-except:
+    nlp = spacy.load("en_core_web_sm")
+except OSError:
     spacy.cli.download("en_core_web_sm")
+    nlp = spacy.load("en_core_web_sm")
 
 # ---- Streamlit Config ----
 st.set_page_config(page_title="Resume Matcher", page_icon="📄")
