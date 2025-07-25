@@ -15,11 +15,11 @@ except OSError:
 with open("synonyms.json", "r") as f:
     synonym_map = json.load(f)
 
-phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
-patterns = [nlp.make_doc(skill) for skill in synonym_map.keys()]
-phrase_matcher.add("SKILL", patterns)
+# phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
+# patterns = [nlp.make_doc(skill) for skill in synonym_map.keys()]
+# phrase_matcher.add("SKILL", patterns)
 
-skill_extractor = SkillExtractor(nlp, skills_db=synonym_map, phraseMatcher=phrase_matcher)
+skill_extractor = SkillExtractor(nlp, skills_db=synonym_map, phraseMatcher=PhraseMatcher)
 
 def normalize_skill(skill):
     return synonym_map.get(skill.lower().strip(), skill.lower().strip())
