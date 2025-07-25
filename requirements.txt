@@ -1,3 +1,7 @@
-altair
-pandas
 streamlit
+spacy
+PyMuPDF
+skillNer
+sentence-transformers
+transformers
+torch

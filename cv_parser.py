@@ -1,0 +1,49 @@
+import fitz  # PyMuPDF
+import re
+import spacy
+from spacy.matcher import PhraseMatcher
+from skillNer.skill_extractor_class import SkillExtractor
+import json  # Assuming you're loading synonyms from a config file
+
+nlp = spacy.load("en_core_web_sm")
+skill_extractor = SkillExtractor(nlp, phrase_matcher_attr="LOWER")
+
+with open("synonyms.json", "r") as f:
+    synonym_map = json.load(f)
+
+phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
+patterns = [nlp(skill) for skill in synonym_map.keys()]
+phrase_matcher.add("SKILL", patterns)
+
+def normalize_skill(skill):
+    return synonym_map.get(skill.lower().strip(), skill.lower().strip())
+
+def extract_text_from_pdf(path):
+    doc = fitz.open(path)
+    return " ".join(page.get_text() for page in doc)
+
+def parse_cv(text):
+    doc = nlp(text)
+
+    annotations = skill_extractor.annotate(text)
+    skillner_skills = {
+        normalize_skill(match["doc_node_value"])
+        for match in annotations.get("results", {}).get("full_matches", [])
+    }
+
+    matches = phrase_matcher(doc)
+    keyword_skills = {
+        normalize_skill(doc[start:end].text)
+        for _, start, end in matches
+    }
+
+    all_skills = sorted(skillner_skills | keyword_skills)
+
+    experience_match = re.search(r'(\d+)\+?\s*(?:years|yrs)', text.lower())
+    years_exp = int(experience_match.group(1)) if experience_match else None
+
+    return {
+        "text": text,
+        "skills": all_skills,
+        "years_experience": years_exp
+    }
