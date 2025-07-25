@@ -11,7 +11,7 @@ except OSError:
     spacy.cli.download("en_core_web_sm")
     nlp = spacy.load("en_core_web_sm")
 
-skill_extractor = SkillExtractor(nlp, phrase_matcher_attr="LOWER")
+skill_extractor = SkillExtractor(nlp, phraseMatcher="LOWER")
 
 with open("synonyms.json", "r") as f:
     synonym_map = json.load(f)
