@@ -1,6 +1,7 @@
 import fitz  # PyMuPDF
 import re
 import spacy
+import spacy.cli
 from spacy.matcher import PhraseMatcher
 from skillNer.skill_extractor_class import SkillExtractor
 import json
@@ -11,14 +12,14 @@ except OSError:
     spacy.cli.download("en_core_web_sm")
     nlp = spacy.load("en_core_web_sm")
 
-skill_extractor = SkillExtractor(nlp, phraseMatcher="LOWER")
-
 with open("synonyms.json", "r") as f:
     synonym_map = json.load(f)
 
 phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
-patterns = [nlp(skill) for skill in synonym_map.keys()]
+patterns = [nlp.make_doc(skill) for skill in synonym_map.keys()]
 phrase_matcher.add("SKILL", patterns)
+
+skill_extractor = SkillExtractor(nlp, skills_db=synonym_map, phraseMatcher=phrase_matcher)
 
 def normalize_skill(skill):
     return synonym_map.get(skill.lower().strip(), skill.lower().strip())
