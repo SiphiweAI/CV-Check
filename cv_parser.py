@@ -20,7 +20,7 @@ skills_db = {}
 for skill_key in synonym_map.keys():
     skills_db[skill_key] = {
         "skill_len": len(skill_key.split()),
-        "high_surface_forms": {"full": skill_key.title()},
+        "high_surfce_forms": {"full": skill_key.title()},
         "low_surface_forms": [skill_key.lower()],
         "match_on_tokens": True 
     }
