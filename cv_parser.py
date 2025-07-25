@@ -15,11 +15,21 @@ except OSError:
 with open("synonyms.json", "r") as f:
     synonym_map = json.load(f)
 
+# Convert synonym_map keys into the richer skills_db format skillNer needs
+skills_db = {}
+for skill_key in synonym_map.keys():
+    skills_db[skill_key] = {
+        "skill_len": len(skill_key.split()),
+        "high_surfce_forms": {
+            "full": skill_key.title()
+        }
+    }
+
 # phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
 # patterns = [nlp.make_doc(skill) for skill in synonym_map.keys()]
 # phrase_matcher.add("SKILL", patterns)
 
-skill_extractor = SkillExtractor(nlp, skills_db=synonym_map, phraseMatcher=PhraseMatcher)
+skill_extractor = SkillExtractor(nlp, skills_db=skills_db, phraseMatcher=PhraseMatcher)
 
 def normalize_skill(skill):
     return synonym_map.get(skill.lower().strip(), skill.lower().strip())
