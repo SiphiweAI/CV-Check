@@ -1,5 +1,6 @@
 import json
 import re
+import spacy
 from spacy import load
 from spacy.matcher import PhraseMatcher
 from skillNer.skill_extractor_class import SkillExtractor
@@ -13,11 +14,21 @@ except OSError:
     spacy.cli.download("en_core_web_sm")
     nlp = spacy.load("en_core_web_sm")
 
+# Convert synonym_map keys into the richer skills_db format skillNer needs
+skills_db = {}
+for skill_key in synonym_map.keys():
+    skills_db[skill_key] = {
+        "skill_len": len(skill_key.split()),
+        "high_surfce_forms": {"full": skill_key.title()},
+        "low_surface_forms": [skill_key.lower()],
+        "match_on_tokens": True 
+    }
+
 skill_extractor = SkillExtractor(nlp, phrase_matcher_attr="LOWER")
 
-phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
-patterns = [nlp(skill) for skill in set(synonym_map.keys())]
-phrase_matcher.add("SKILL", patterns)
+# phrase_matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
+# patterns = [nlp(skill) for skill in set(synonym_map.keys())]
+# phrase_matcher.add("SKILL", patterns)
 
 def normalize_skill(skill):
     return synonym_map.get(skill.lower().strip(), skill.lower().strip())
