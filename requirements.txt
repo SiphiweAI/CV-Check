@@ -5,3 +5,4 @@ skillNer
 sentence-transformers
 transformers
 torch
+ipython
