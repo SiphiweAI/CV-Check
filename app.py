@@ -23,8 +23,7 @@ st.subheader("📋 Job Description")
 job_description_text = st.text_area(
     "Paste the job description here:",
     height=250,
-    placeholder="We are hiring a Machine Learning Engineer with strong experience in Python, SQL, AWS/GCP..."
-)
+    placeholder="We are hiring a Machine Learning Engineer with strong experience in Python, SQL, AWS/GCP...")
 
 # ---- Resume Upload ----
 st.subheader("📄 Resume Upload")
@@ -40,7 +39,7 @@ if uploaded_file and job_description_text.strip():
         resume_data = parse_resume(temp_path)
         job_data = parse_job_description(job_description_text)
         score_data = hybrid_match_score(resume_data, job_data)
-	feedback = generate_feedback(resume_data["text"], job_data["text"], score_data["match_score"])
+        feedback = generate_feedback(resume_data["text"], job_data["text"], score_data["match_score"])
 
     # ---- Results ----
     st.success("✅ Analysis complete!")
