@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 from cv_parser import parse_cv
 from job_parser import parse_job_description
@@ -43,6 +44,8 @@ if uploaded_file and job_description_text.strip():
         score_data = hybrid_match_score(resume_data, job_data)
         feedback = generate_feedback(resume_data["text"], job_data["text"], score_data["match_score"])
 
+os.remove(temp_path)
+    
     # ---- Results ----
     st.success("✅ Analysis complete!")
     st.metric("🧠 Match Score", f"{score_data['match_score']}%")
