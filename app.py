@@ -44,7 +44,7 @@ if uploaded_file and job_description_text.strip():
         score_data = hybrid_match_score(resume_data, job_data)
         feedback = generate_feedback(resume_data["text"], job_data["text"], score_data["match_score"])
 
-os.remove(temp_path)
+    os.remove(temp_path)
 
 # ---- Results ----
     st.success("✅ Analysis complete!")
