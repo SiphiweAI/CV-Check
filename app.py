@@ -45,8 +45,8 @@ if uploaded_file and job_description_text.strip():
         feedback = generate_feedback(resume_data["text"], job_data["text"], score_data["match_score"])
 
 os.remove(temp_path)
-    
-    # ---- Results ----
+
+# ---- Results ----
     st.success("✅ Analysis complete!")
     st.metric("🧠 Match Score", f"{score_data['match_score']}%")
     st.progress(score_data["match_score"] / 100)
